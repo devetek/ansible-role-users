@@ -1,19 +1,19 @@
 ---
 
-- name: group | Manage group {{ group.name }}
+- name: group | Manage group {{ __group.name }}
   ansible.builtin.group:
-    name: "{{ group.name }}"
-    state: "{{ group.state | default('present') }}"
-    gid: "{{ group.gid | default(omit) }}"
-    system: "{{ group.system | default(omit) }}"
+    name: "{{ __group.name }}"
+    state: "{{ __group.state | default('present') }}"
+    gid: "{{ __group.gid | default(omit) }}"
+    system: "{{ __group.system | default(omit) }}"
 
-- name: group | Set sudo options for group {{ group.name }}
+- name: group | Set sudo options for group {{ __group.name }}
   ansible.builtin.template:
     src: sudo_group.j2
-    dest: '/etc/sudoers.d/{{ group.name | replace(".", "dot") }}'
+    dest: '/etc/sudoers.d/{{ __group.name | replace(".", "dot") }}'
     mode: "0640"
     validate: /usr/sbin/visudo -cf %s
   when:
-    - group.sudo_options is defined
+    - __group.sudo_options is defined
   loop_control:
-    label: "{{ group.name }}"
+    label: "{{ __group.name }}"
