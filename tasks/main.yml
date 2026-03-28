@@ -18,8 +18,8 @@
     file: group.yml
   loop: "{{ users_groups }}"
   loop_control:
-    label: "{{ group.name }}"
-    loop_var: group
+    label: "{{ __group.name }}"
+    loop_var: __group
   when:
     - users_groups is defined
 
@@ -35,8 +35,8 @@
     file: user.yml
   loop: "{{ users }}"
   loop_control:
-    label: "{{ user.name }}"
-    loop_var: user
+    label: "{{ __user.name }}"
+    loop_var: __user
   when:
     - users is defined
 
